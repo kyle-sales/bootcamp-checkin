@@ -11,6 +11,16 @@ function run(command) {
   }
 }
 
+// Runs a command that prints JSON and returns it parsed, or null if it failed.
+function runJson(command) {
+  const out = run(command);
+  try {
+    return out ? JSON.parse(out) : null;
+  } catch {
+    return null;
+  }
+}
+
 const payload = {
   node: process.version,
   git: run('git --version'),
@@ -21,6 +31,7 @@ const payload = {
     cpus: os.cpus().length,
     memoryGb: Math.round((os.totalmem() / 1024 ** 3) * 10) / 10,
   },
+  myApp: runJson('inf my-first-app hello --json'),
 };
 
 console.log(JSON.stringify(payload));
